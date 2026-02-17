@@ -1,0 +1,105 @@
+.menu {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem 1.5rem;
+    min-height: 4rem;
+    border-bottom: 1px solid #e4e4e4;
+    position: sticky;
+    top: 0;
+    background: white;
+    z-index: 99;
+    transition: transform 0.3s ease-in-out;
+
+    ul{
+        display: flex;
+        gap: 2rem;
+
+        li{
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            list-style: none;
+            position: relative;
+
+            div{
+                width: 100%;
+                display: flex;
+                gap: 5px;
+                align-items: center;
+                justify-content: space-between;
+                font-family: Roboto, serif;
+                font-weight: bold;
+            }
+
+            .submenu {
+                position: absolute;
+                top: 210%;
+                left: 0;
+                background: white;
+                border: 0.0625rem solid #ccc;
+                min-width:11rem;
+                min-height: 10.813rem;
+                z-index: 1000;
+                list-style: none;
+                flex-direction: column;
+                padding: 1rem;
+                display: flex;
+                align-items: start;
+                justify-content: space-around;
+                gap: 15px;
+
+                li {
+                    div{
+                        cursor: pointer;
+                        border-bottom: 1px solid #e4e4e4;
+                        display: flex;
+                        align-items: center;
+                        justify-content: space-around;
+                        font-family: Roboto, serif;
+                        font-weight:initial;
+                    }
+                    .video{
+                        display: flex;
+                        gap: 50px;
+                    }
+                    .gallery{
+                        display: flex;
+                        gap: 42px;
+                    }
+                    .shareButtons{
+                        display: flex;
+                        gap: 27px;
+                    }
+                    .postLayout{
+                        display: flex;
+                        gap: 42px;
+                    }
+                    .postHeader{
+                        display: flex;
+                        gap: 40px;
+                    }
+                }
+            }
+
+            div:hover{
+                color: rgba(168, 174, 175, 0.72);
+                cursor: pointer;
+            }
+        }
+    }
+}
+
+.menu.menu-hidden {
+    transform: translateY(-100%);
+}
+
+.submenu li:hover {
+    color: rgba(168, 174, 175, 0.72);
+}
+
+@media (max-width: 768px) {
+    .menu {
+        display: none;
+    }
+}

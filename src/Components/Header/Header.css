@@ -1,0 +1,159 @@
+.header {
+    border-bottom: 1px solid #E9E9E9;
+    height: 4rem;
+}
+
+.header-flex {
+    position: relative;
+    padding: 1.5rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+.logo {
+    font-size: 2rem;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.search {
+    position: absolute;
+    right: 10%;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+
+    .search-icon {
+        cursor: pointer;
+    }
+
+    .search-input {
+        padding: 0.5rem 0.75rem;
+        border: 0.0625rem solid #ccc;
+        border-radius: 0.25rem;
+        outline: none;
+    }
+
+    .search-input:focus {
+        border-color: #000;
+    }
+}
+
+.burger-icon {
+    display: none;
+    cursor: pointer;
+    z-index: 1001;
+}
+
+.burger-icon svg {
+    transition: opacity 0.3s ease;
+}
+
+.burger-icon:hover svg {
+    opacity: 0.7;
+}
+
+
+.burger-menu-dropdown {
+    position: fixed;
+    top: 0;
+    left: -80%;
+    width: 80%;
+    height: 100vh;
+    background: white;
+    z-index: 1000;
+    overflow-y: auto;
+    box-shadow: 0.25rem 0 0.5rem rgba(0, 0, 0, 0.1);
+    transition: left 0.3s ease-in-out;
+}
+
+
+.burger-menu-dropdown.open {
+    left: 0;
+}
+
+.burger-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(2px);
+    z-index: 999;
+    opacity: 0;
+    transition: opacity 0.3s ease-in-out;
+    pointer-events: none;
+}
+
+.burger-overlay.open {
+    opacity: 1;
+    pointer-events: all;
+}
+
+@media (max-width: 768px) {
+    .burger-icon {
+            display: block;
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        .menu {
+            display: none;
+        }
+
+
+    .search {
+        right: 5%;
+    }
+
+    .burger-menu-dropdown .menu {
+        display: flex;
+        border: none;
+        padding: 3rem 2rem;
+        width: 100%;
+        align-items: start;
+        justify-content: start;
+
+    }
+
+    .burger-menu-dropdown .menu ul {
+        width: 100%;
+        flex-direction: column;
+        gap: 0;
+        margin-top: 2rem;
+
+    }
+
+    .burger-menu-dropdown .menu ul li {
+        width: 100%;
+        padding: 1rem 0;
+        display: flex;
+        align-items: start;
+        justify-content:start;
+        position: relative;
+    }
+
+    .burger-menu-dropdown .menu ul li div{
+        border-bottom: 1px solid #e4e4e4;
+        padding-bottom: 0.5rem;
+
+    }
+    .burger-menu-dropdown .menu ul li .submenu {
+        position:absolute ;
+
+        padding-left: 1rem;
+        top: 20%;
+    }
+
+    .logo.logo-hidden {
+        opacity: 0;
+        visibility: hidden;
+    }
+}
